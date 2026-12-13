@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-card-generator"
+version = "0.1.0"
+description = "Generate evidence-linked model cards and benchmark comparison tables from local evaluation JSON results."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+model-card-generator = "model_card_generator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
