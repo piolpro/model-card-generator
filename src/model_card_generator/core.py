@@ -13,9 +13,9 @@ def benchmark_rows(reports):
         summary = report.get("summary", report)
         rows.append({
             "name": report.get("name") or report.get("model") or "unnamed",
-            "ttft": summary.get("ttft_p50", summary.get("ttft_seconds", 0.0)),
-            "tps": summary.get("tokens_per_second_mean", summary.get("tokens_per_second", 0.0)),
-            "runs": summary.get("runs", 1),
+            "ttft": summary.get("ttft_p50", summary.get("ttft_seconds")),
+            "tps": summary.get("tokens_per_second_mean", summary.get("tokens_per_second")),
+            "runs": summary.get("runs"),
         })
     return rows
 
@@ -23,7 +23,11 @@ def benchmark_rows(reports):
 def comparison_table(rows):
     lines = ["| Benchmark | TTFT p50 (s) | Tokens/s mean | Runs |", "| --- | ---: | ---: | ---: |"]
     for row in rows:
-        lines.append("| {} | {:.3f} | {:.2f} | {} |".format(row["name"], row["ttft"], row["tps"], row["runs"]))
+        lines.append("| {} | {} | {} | {} |".format(
+            row["name"], "N/A" if row["ttft"] is None else format(row["ttft"], ".3f"),
+            "N/A" if row["tps"] is None else format(row["tps"], ".2f"),
+            "N/A" if row["runs"] is None else row["runs"],
+        ))
     return "\n".join(lines)
 
 

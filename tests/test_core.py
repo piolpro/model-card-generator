@@ -19,5 +19,9 @@ class CardTests(unittest.TestCase):
         self.assertIn("bench.json", card)
         self.assertIn("Limitations", card)
 
+    def test_missing_is_not_zero(self):
+        table = comparison_table(benchmark_rows([{"name":"partial","summary":{"ttft_p50":0}}]))
+        self.assertIn("| partial | 0.000 | N/A | N/A |", table)
+
 if __name__ == "__main__":
     unittest.main()
